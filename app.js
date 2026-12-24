@@ -219,6 +219,7 @@
       '<div class="eyebrow">Two players &middot; one screen</div>' +
       '<h1>The Variant<br><em>Room</em></h1>' +
       '<p class="lede">Ten ways to break the rules of chess. Pick a table, pass the device, play to the end.</p>' +
+      '<p class="note">Every rule here is enforced by a move generator, not a diagram: illegal moves cannot be made, and each variant ends the way it is supposed to.</p>' +
       '</header>' +
       '<ol class="program">' + rows + '</ol>' +
       '<p class="colophon">Rules enforced, not suggested</p>' +
@@ -268,6 +269,11 @@
       '<button class="btn" data-act="undo">Take back</button>' +
       '<button class="btn quiet" data-act="new">New game</button>' +
       '</div>' +
+      '<div class="facts-mini">' + v.facts.map(function (f) {
+        return '<div class="fact"><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>';
+      }).join('') + '</div>' +
+      '<p class="footnote">Two players, one screen. Tap a piece, then a square. ' +
+      '<button class="linkish" data-act="rules">Full rules</button></p>' +
       '</aside>' +
       '</div>' +
       '</div>';
@@ -624,8 +630,9 @@
         }
         if (!E.play(S.game, m).ok) break;
       }
-      if (S.variantId === 'fog' && !S.game.result) S.viewer = S.game.turn;
+      if (S.variantId === 'fog' && !S.game.result) { S.viewer = S.game.turn; S.handover = true; }
       render();
+      if (S.handover) showHandover();
       return;
     }
     renderHome();
